@@ -6,7 +6,7 @@ on front brake, with a small HUD indicator.
 
 See [PLAN.md](PLAN.md) for the full, task-by-task implementation plan.
 
-Tasks 0–2 are complete. The portable logic starts OFF. Press once to arm
+Tasks 0–3 are complete. The portable logic starts OFF. Press once to arm
 and again to cancel. While ARMED, it measures rear squat from the longest
 valid shock length seen during the run. It latches DOWN when both squat
 and throttle reach their thresholds and front braking is below the release
@@ -16,8 +16,29 @@ The latch holds through rebound, closed throttle and standing starts.
 Reaching the front-brake threshold, crashing or leaving the track releases
 the device. A fresh press is required to arm again.
 
-Task 3 adds settings parsing. The Windows plugin will supply F9 input and
-game telemetry in Task 8.
+## Settings
+
+The portable parser accepts `key = value` lines. These are the defaults.
+
+```ini
+lower_delta = 0.030
+engage_compression_m = 0.020
+engage_throttle = 0.50
+release_front_brake = 0.10
+pointer_path =
+```
+
+The defaults require 20 mm of rear shock compression and 50% throttle
+to latch. The device releases at 10% front brake. The planned drop assumes
+the game stores height in metres. An empty or invalid `pointer_path` selects
+HUD-only mode.
+
+Lines beginning with `#` or `;` are comments. Unknown keys are ignored.
+The parser clamps numeric settings to their allowed ranges and reports
+malformed lines while keeping valid settings.
+
+Task 4 covers the GP Bikes API layout. Loading `rhd.ini` from disk, polling
+F9 and reading game telemetry come in Task 8.
 
 ## Development
 
