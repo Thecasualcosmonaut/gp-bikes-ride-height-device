@@ -6,7 +6,7 @@ on front brake, with a small HUD indicator.
 
 See [PLAN.md](PLAN.md) for the full, task-by-task implementation plan.
 
-Tasks 0–3 are complete. The portable logic starts OFF. Press once to arm
+Tasks 0–4 are complete. The portable logic starts OFF. Press once to arm
 and again to cancel. While ARMED, it measures rear squat from the longest
 valid shock length seen during the run. It latches DOWN when both squat
 and throttle reach their thresholds and front braking is below the release
@@ -37,8 +37,15 @@ Lines beginning with `#` or `;` are comments. Unknown keys are ignored.
 The parser clamps numeric settings to their allowed ranges and reports
 malformed lines while keeping valid settings.
 
-Task 4 covers the GP Bikes API layout. Loading `rhd.ini` from disk, polling
-F9 and reading game telemetry come in Task 8.
+## GP Bikes interface
+
+The layout tests target [PiBoSo's output plugin example](https://www.gp-bikes.com/downloads/gpb_example.c)
+for data version 12 and interface version 9. On Windows x64 the telemetry
+record occupies 256 bytes and each HUD quad occupies 40 bytes. The tests
+also check the offsets of the inputs used by the device.
+
+Task 5 builds the HUD quads. Loading `rhd.ini` from disk, polling F9 and
+reading game telemetry come in Task 8.
 
 ## Development
 
