@@ -6,14 +6,15 @@ on front brake, with a small HUD indicator.
 
 See [PLAN.md](PLAN.md) for the full, task-by-task implementation plan.
 
-Task 0 is complete. The build system and test harness are ready. Task 1 adds
-button handling for arming and disarming the device.
+Tasks 0 and 1 are complete. The portable logic starts disarmed and toggles
+between OFF and ARMED once per button press. A crash or leaving the track
+disarms the device. Task 2 adds the squat latch and front-brake release.
+The Windows plugin will supply F9 input in Task 8.
 
 ## Development
 
 Run `make test` with a C11 compiler and GNU Make. It discovers `tests/test_*.c`
-and links each test with the matching `src/*.c` file when present. There are
-no plugin tests yet.
+and links each test with the matching `src/*.c` file when present.
 
 For the Windows build, install `gcc-mingw-w64-x86-64` on Debian or Ubuntu.
 `make dist` will require the plugin sources and settings file from later tasks.
